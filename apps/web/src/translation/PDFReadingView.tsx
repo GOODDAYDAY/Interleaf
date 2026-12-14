@@ -1846,7 +1846,12 @@ export function PDFReadingView({
                 onPointerUp={translatedSelection}
                 onDoubleClick={(event) => {
                   // Select the translated sentence; untranslated text falls
-                  // back to the sentence around the word.
+                  // back to the sentence around the word. With the word
+                  // setting the native word selection is kept as is.
+                  if (theme.doubleClickSelection === "word") {
+                    translatedSelection();
+                    return;
+                  }
                   const target = event.target as Element;
                   const sentence = target.closest(".translation-sentence");
                   const selected = window.getSelection();

@@ -70,6 +70,8 @@ export class EPUBReaderAdapter implements ReaderAdapter {
     direction: 0,
   };
   private paginated = false;
+  /** Mirrors ReaderTheme.doubleClickSelection so the iframe handler can read it. */
+  private doubleClickSelection: "word" | "sentence" = "sentence";
   private loaded = false;
   private transition: EPUBTransition;
   private frameCleanups = new Map<Window, () => void>();
@@ -192,6 +194,7 @@ export class EPUBReaderAdapter implements ReaderAdapter {
   /** Read before open so the first layout already uses the saved flow. */
   preferTheme(theme: ReaderTheme) {
     this.paginated = theme.epubFlow === "paginated";
+    this.doubleClickSelection = theme.doubleClickSelection ?? "sentence";
   }
   private clearState = () => {
     this.selectedWindow = undefined;
@@ -306,8 +309,9 @@ export class EPUBReaderAdapter implements ReaderAdapter {
       this.clearState();
     };
     const released = (event: MouseEvent) => {
-      // A double click selects the whole sentence instead of one word.
-      if (event.detail === 2) {
+      // A double click selects the whole sentence instead of one word,
+      // unless the reader is set to keep the native word selection.
+      if (event.detail === 2 && this.doubleClickSelection !== "word") {
         const selection = doc.getSelection();
         const root = sentenceRoot(selection?.anchorNode ?? null);
         if (root) selectSentence(selection, root);
@@ -794,6 +798,7 @@ export class EPUBReaderAdapter implements ReaderAdapter {
   }
   async setTheme(theme: ReaderTheme) {
     this.clearSelection();
+    this.doubleClickSelection = theme.doubleClickSelection ?? "sentence";
     const paginated = theme.epubFlow === "paginated";
     const flowChanged = paginated !== this.paginated;
     this.paginated = paginated;

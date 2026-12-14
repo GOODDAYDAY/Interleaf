@@ -346,6 +346,18 @@ export interface ReaderTheme {
   autoCopySelection?: boolean;
   /** Translate settled text selections in the reading toolbar when enabled. */
   autoTranslateSelection?: boolean;
+  /**
+   * What a double click selects in the reader. "sentence" grows the native
+   * word selection to the whole sentence; "word" keeps the native word so it
+   * can be looked up on its own, for language learners.
+   */
+  doubleClickSelection?: "word" | "sentence";
+  /**
+   * Whether clicking a PDF text block zooms and centers it. "focus" keeps the
+   * upstream behaviour; "none" leaves the view where it is, which suits
+   * continuous reading such as novels.
+   */
+  blockClickAction?: "focus" | "none";
   autoTranslatePDF?: boolean;
   /** 0 means manual only; otherwise auto translate papers up to this many pages. */
   autoTranslateMaxPages?: number;
@@ -385,6 +397,8 @@ export interface HighlightColor {
 export const defaultTheme: ReaderTheme = {
   autoCopySelection: false,
   autoTranslateSelection: true,
+  doubleClickSelection: "sentence",
+  blockClickAction: "focus",
   autoTranslatePDF: true,
   pdfDarkImageMode: "adaptive",
   pdfDarkContrast: "soft",

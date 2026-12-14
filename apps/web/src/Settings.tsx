@@ -388,6 +388,78 @@ export function Settings({
                 </span>
               </label>
             </section>
+            <section className="mt-6">
+              <label
+                className="mb-2 block text-sm font-medium"
+                htmlFor="double-click-selection"
+              >
+                双击选择范围
+              </label>
+              <Select
+                value={theme.doubleClickSelection ?? "sentence"}
+                onValueChange={(value) => {
+                  if (value === "word" || value === "sentence")
+                    setTheme({ doubleClickSelection: value });
+                }}
+              >
+                <SelectTrigger
+                  id="double-click-selection"
+                  className="w-full max-w-sm"
+                >
+                  <SelectValue>
+                    {
+                      {
+                        sentence: "整句",
+                        word: "单词",
+                      }[theme.doubleClickSelection ?? "sentence"]
+                    }
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="sentence">整句</SelectItem>
+                  <SelectItem value="word">单词</SelectItem>
+                </SelectContent>
+              </Select>
+              <p className="mt-2 text-xs text-muted-foreground">
+                双击原文或译文时选中的范围；选「单词」便于配合划词翻译逐词查看。
+              </p>
+            </section>
+            <section className="mt-6">
+              <label
+                className="mb-2 block text-sm font-medium"
+                htmlFor="block-click-action"
+              >
+                单击正文块
+              </label>
+              <Select
+                value={theme.blockClickAction ?? "focus"}
+                onValueChange={(value) => {
+                  if (value === "focus" || value === "none")
+                    setTheme({ blockClickAction: value });
+                }}
+              >
+                <SelectTrigger
+                  id="block-click-action"
+                  className="w-full max-w-sm"
+                >
+                  <SelectValue>
+                    {
+                      {
+                        focus: "放大并居中该段",
+                        none: "保持不动",
+                      }[theme.blockClickAction ?? "focus"]
+                    }
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="focus">放大并居中该段</SelectItem>
+                  <SelectItem value="none">保持不动</SelectItem>
+                </SelectContent>
+              </Select>
+              <p className="mt-2 text-xs text-muted-foreground">
+                PDF 中单击一个文字段落时是否放大并滚动到画面中央；读长篇时选「保持不动」可避免跳动。
+              </p>
+            </section>
             <section className="mb-6">
               <label className="flex items-start gap-2 text-sm">
                 <Checkbox

@@ -269,6 +269,18 @@ func (s *Server) Handler() http.Handler {
 				return
 			}
 		}
+		if value, exists := v["doubleClickSelection"]; exists {
+			if value != "word" && value != "sentence" {
+				fail(w, 400, "双击选择范围须为 word 或 sentence")
+				return
+			}
+		}
+		if value, exists := v["blockClickAction"]; exists {
+			if value != "focus" && value != "none" {
+				fail(w, 400, "单击正文块行为须为 focus 或 none")
+				return
+			}
+		}
 		if value, exists := v["autoTranslateMaxPages"]; exists {
 			n, ok := value.(float64)
 			if !ok || n < 0 || n > 150 || n != float64(int(n)) || int(n)%10 != 0 {

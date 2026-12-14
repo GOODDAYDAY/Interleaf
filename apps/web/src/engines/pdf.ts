@@ -194,6 +194,10 @@ export class PDFReaderAdapter implements ReaderAdapter {
             : block,
         ),
       (block) => {
+        // Clicking a block normally zooms and centers it. Continuous reading
+        // keeps the view still instead, and the click falls through so text
+        // selection still works.
+        if (this.theme.blockClickAction === "none") return false;
         if (this.events.blockFocus)
           this.events.blockFocus(
             this.blockData.find((b) => b.id === block.id) ?? block,
@@ -732,12 +736,17 @@ export class PDFReaderAdapter implements ReaderAdapter {
   private onMouseUp = (event: MouseEvent) => {
     this.selecting = false;
     if (!isSelectionToolbar(event.target)) {
-      // A double click selects the whole sentence instead of one word.
+      // A double click selects the whole sentence instead of one word,
+      // unless the reader is set to keep the native word selection.
       const layer =
         event.detail === 2 && event.target instanceof Element
           ? event.target.closest(".textLayer")
           : null;
-      if (layer && this.container.contains(layer))
+      if (
+        layer &&
+        this.container.contains(layer) &&
+        this.theme.doubleClickSelection !== "word"
+      )
         selectSentence(window.getSelection(), layer);
       this.pointer = { x: event.clientX, y: event.clientY };
       this.onSelection();
